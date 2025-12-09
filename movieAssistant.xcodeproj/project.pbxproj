@@ -1,0 +1,573 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 55;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		67F673AF2EE7B1EC008F678D /* movieAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673AE2EE7B1EC008F678D /* movieAssistantApp.swift */; };
+		67F673B12EE7B1EC008F678D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673B02EE7B1EC008F678D /* ContentView.swift */; };
+		67F673B32EE7B1F1008F678D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67F673B22EE7B1F1008F678D /* Assets.xcassets */; };
+		67F673B62EE7B1F1008F678D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67F673B52EE7B1F1008F678D /* Preview Assets.xcassets */; };
+		67F673C12EE7B1F1008F678D /* movieAssistantTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673C02EE7B1F1008F678D /* movieAssistantTests.swift */; };
+		67F673CB2EE7B1F1008F678D /* movieAssistantUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673CA2EE7B1F1008F678D /* movieAssistantUITests.swift */; };
+		67F673CD2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673CC2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		67F673BD2EE7B1F1008F678D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67F673A32EE7B1EC008F678D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 67F673AA2EE7B1EC008F678D;
+			remoteInfo = movieAssistant;
+		};
+		67F673C72EE7B1F1008F678D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 67F673A32EE7B1EC008F678D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 67F673AA2EE7B1EC008F678D;
+			remoteInfo = movieAssistant;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		67F673AB2EE7B1EC008F678D /* movieAssistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = movieAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		67F673AE2EE7B1EC008F678D /* movieAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantApp.swift; sourceTree = "<group>"; };
+		67F673B02EE7B1EC008F678D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		67F673B22EE7B1F1008F678D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		67F673B52EE7B1F1008F678D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		67F673B72EE7B1F1008F678D /* movieAssistant.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = movieAssistant.entitlements; sourceTree = "<group>"; };
+		67F673BC2EE7B1F1008F678D /* movieAssistantTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = movieAssistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		67F673C02EE7B1F1008F678D /* movieAssistantTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantTests.swift; sourceTree = "<group>"; };
+		67F673C62EE7B1F1008F678D /* movieAssistantUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = movieAssistantUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		67F673CA2EE7B1F1008F678D /* movieAssistantUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantUITests.swift; sourceTree = "<group>"; };
+		67F673CC2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantUITestsLaunchTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		67F673A82EE7B1EC008F678D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67F673B92EE7B1F1008F678D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67F673C32EE7B1F1008F678D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		67F673A22EE7B1EC008F678D = {
+			isa = PBXGroup;
+			children = (
+				67F673AD2EE7B1EC008F678D /* movieAssistant */,
+				67F673BF2EE7B1F1008F678D /* movieAssistantTests */,
+				67F673C92EE7B1F1008F678D /* movieAssistantUITests */,
+				67F673AC2EE7B1EC008F678D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		67F673AC2EE7B1EC008F678D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				67F673AB2EE7B1EC008F678D /* movieAssistant.app */,
+				67F673BC2EE7B1F1008F678D /* movieAssistantTests.xctest */,
+				67F673C62EE7B1F1008F678D /* movieAssistantUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		67F673AD2EE7B1EC008F678D /* movieAssistant */ = {
+			isa = PBXGroup;
+			children = (
+				67F673AE2EE7B1EC008F678D /* movieAssistantApp.swift */,
+				67F673B02EE7B1EC008F678D /* ContentView.swift */,
+				67F673B22EE7B1F1008F678D /* Assets.xcassets */,
+				67F673B72EE7B1F1008F678D /* movieAssistant.entitlements */,
+				67F673B42EE7B1F1008F678D /* Preview Content */,
+			);
+			path = movieAssistant;
+			sourceTree = "<group>";
+		};
+		67F673B42EE7B1F1008F678D /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				67F673B52EE7B1F1008F678D /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		67F673BF2EE7B1F1008F678D /* movieAssistantTests */ = {
+			isa = PBXGroup;
+			children = (
+				67F673C02EE7B1F1008F678D /* movieAssistantTests.swift */,
+			);
+			path = movieAssistantTests;
+			sourceTree = "<group>";
+		};
+		67F673C92EE7B1F1008F678D /* movieAssistantUITests */ = {
+			isa = PBXGroup;
+			children = (
+				67F673CA2EE7B1F1008F678D /* movieAssistantUITests.swift */,
+				67F673CC2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift */,
+			);
+			path = movieAssistantUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		67F673AA2EE7B1EC008F678D /* movieAssistant */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67F673D02EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistant" */;
+			buildPhases = (
+				67F673A72EE7B1EC008F678D /* Sources */,
+				67F673A82EE7B1EC008F678D /* Frameworks */,
+				67F673A92EE7B1EC008F678D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = movieAssistant;
+			productName = movieAssistant;
+			productReference = 67F673AB2EE7B1EC008F678D /* movieAssistant.app */;
+			productType = "com.apple.product-type.application";
+		};
+		67F673BB2EE7B1F1008F678D /* movieAssistantTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67F673D32EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantTests" */;
+			buildPhases = (
+				67F673B82EE7B1F1008F678D /* Sources */,
+				67F673B92EE7B1F1008F678D /* Frameworks */,
+				67F673BA2EE7B1F1008F678D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				67F673BE2EE7B1F1008F678D /* PBXTargetDependency */,
+			);
+			name = movieAssistantTests;
+			productName = movieAssistantTests;
+			productReference = 67F673BC2EE7B1F1008F678D /* movieAssistantTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		67F673C52EE7B1F1008F678D /* movieAssistantUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 67F673D62EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantUITests" */;
+			buildPhases = (
+				67F673C22EE7B1F1008F678D /* Sources */,
+				67F673C32EE7B1F1008F678D /* Frameworks */,
+				67F673C42EE7B1F1008F678D /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				67F673C82EE7B1F1008F678D /* PBXTargetDependency */,
+			);
+			name = movieAssistantUITests;
+			productName = movieAssistantUITests;
+			productReference = 67F673C62EE7B1F1008F678D /* movieAssistantUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		67F673A32EE7B1EC008F678D /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1340;
+				LastUpgradeCheck = 1340;
+				TargetAttributes = {
+					67F673AA2EE7B1EC008F678D = {
+						CreatedOnToolsVersion = 13.4.1;
+					};
+					67F673BB2EE7B1F1008F678D = {
+						CreatedOnToolsVersion = 13.4.1;
+						TestTargetID = 67F673AA2EE7B1EC008F678D;
+					};
+					67F673C52EE7B1F1008F678D = {
+						CreatedOnToolsVersion = 13.4.1;
+						TestTargetID = 67F673AA2EE7B1EC008F678D;
+					};
+				};
+			};
+			buildConfigurationList = 67F673A62EE7B1EC008F678D /* Build configuration list for PBXProject "movieAssistant" */;
+			compatibilityVersion = "Xcode 13.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 67F673A22EE7B1EC008F678D;
+			productRefGroup = 67F673AC2EE7B1EC008F678D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				67F673AA2EE7B1EC008F678D /* movieAssistant */,
+				67F673BB2EE7B1F1008F678D /* movieAssistantTests */,
+				67F673C52EE7B1F1008F678D /* movieAssistantUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		67F673A92EE7B1EC008F678D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67F673B62EE7B1F1008F678D /* Preview Assets.xcassets in Resources */,
+				67F673B32EE7B1F1008F678D /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67F673BA2EE7B1F1008F678D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67F673C42EE7B1F1008F678D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		67F673A72EE7B1EC008F678D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67F673B12EE7B1EC008F678D /* ContentView.swift in Sources */,
+				67F673AF2EE7B1EC008F678D /* movieAssistantApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67F673B82EE7B1F1008F678D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67F673C12EE7B1F1008F678D /* movieAssistantTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67F673C22EE7B1F1008F678D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				67F673CD2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift in Sources */,
+				67F673CB2EE7B1F1008F678D /* movieAssistantUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		67F673BE2EE7B1F1008F678D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 67F673AA2EE7B1EC008F678D /* movieAssistant */;
+			targetProxy = 67F673BD2EE7B1F1008F678D /* PBXContainerItemProxy */;
+		};
+		67F673C82EE7B1F1008F678D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 67F673AA2EE7B1EC008F678D /* movieAssistant */;
+			targetProxy = 67F673C72EE7B1F1008F678D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		67F673CE2EE7B1F1008F678D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		67F673CF2EE7B1F1008F678D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++17";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		67F673D12EE7B1F1008F678D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = movieAssistant/movieAssistant.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"movieAssistant/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistant;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		67F673D22EE7B1F1008F678D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = movieAssistant/movieAssistant.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"movieAssistant/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistant;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		67F673D42EE7B1F1008F678D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/movieAssistant.app/Contents/MacOS/movieAssistant";
+			};
+			name = Debug;
+		};
+		67F673D52EE7B1F1008F678D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/movieAssistant.app/Contents/MacOS/movieAssistant";
+			};
+			name = Release;
+		};
+		67F673D72EE7B1F1008F678D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = movieAssistant;
+			};
+			name = Debug;
+		};
+		67F673D82EE7B1F1008F678D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = movieAssistant;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		67F673A62EE7B1EC008F678D /* Build configuration list for PBXProject "movieAssistant" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67F673CE2EE7B1F1008F678D /* Debug */,
+				67F673CF2EE7B1F1008F678D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		67F673D02EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistant" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67F673D12EE7B1F1008F678D /* Debug */,
+				67F673D22EE7B1F1008F678D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		67F673D32EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67F673D42EE7B1F1008F678D /* Debug */,
+				67F673D52EE7B1F1008F678D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		67F673D62EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				67F673D72EE7B1F1008F678D /* Debug */,
+				67F673D82EE7B1F1008F678D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 67F673A32EE7B1EC008F678D /* Project object */;
+}
