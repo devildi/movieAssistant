@@ -7,13 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		67F673AF2EE7B1EC008F678D /* movieAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673AE2EE7B1EC008F678D /* movieAssistantApp.swift */; };
+		67F673AF2EE7B1EC008F678D /* ClipAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673AE2EE7B1EC008F678D /* ClipAssistantApp.swift */; };
+		67F673DB2EE7B200008F678D /* SceneDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673DA2EE7B200008F678D /* SceneDetector.swift */; };
 		67F673B12EE7B1EC008F678D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673B02EE7B1EC008F678D /* ContentView.swift */; };
 		67F673B32EE7B1F1008F678D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67F673B22EE7B1F1008F678D /* Assets.xcassets */; };
 		67F673B62EE7B1F1008F678D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67F673B52EE7B1F1008F678D /* Preview Assets.xcassets */; };
-		67F673C12EE7B1F1008F678D /* movieAssistantTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673C02EE7B1F1008F678D /* movieAssistantTests.swift */; };
-		67F673CB2EE7B1F1008F678D /* movieAssistantUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673CA2EE7B1F1008F678D /* movieAssistantUITests.swift */; };
-		67F673CD2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673CC2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift */; };
+		67F673C12EE7B1F1008F678D /* ClipAssistantTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673C02EE7B1F1008F678D /* ClipAssistantTests.swift */; };
+		67F673CB2EE7B1F1008F678D /* ClipAssistantUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673CA2EE7B1F1008F678D /* ClipAssistantUITests.swift */; };
+		67F673CD2EE7B1F1008F678D /* ClipAssistantUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673CC2EE7B1F1008F678D /* ClipAssistantUITestsLaunchTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -22,29 +23,30 @@
 			containerPortal = 67F673A32EE7B1EC008F678D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 67F673AA2EE7B1EC008F678D;
-			remoteInfo = movieAssistant;
+			remoteInfo = ClipAssistant;
 		};
 		67F673C72EE7B1F1008F678D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 67F673A32EE7B1EC008F678D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 67F673AA2EE7B1EC008F678D;
-			remoteInfo = movieAssistant;
+			remoteInfo = ClipAssistant;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		67F673AB2EE7B1EC008F678D /* movieAssistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = movieAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		67F673AE2EE7B1EC008F678D /* movieAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantApp.swift; sourceTree = "<group>"; };
+		67F673AB2EE7B1EC008F678D /* ClipAssistant.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "剪辑助手.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		67F673AE2EE7B1EC008F678D /* ClipAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipAssistantApp.swift; sourceTree = "<group>"; };
+		67F673DA2EE7B200008F678D /* SceneDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDetector.swift; sourceTree = "<group>"; };
 		67F673B02EE7B1EC008F678D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		67F673B22EE7B1F1008F678D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		67F673B52EE7B1F1008F678D /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
-		67F673B72EE7B1F1008F678D /* movieAssistant.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = movieAssistant.entitlements; sourceTree = "<group>"; };
-		67F673BC2EE7B1F1008F678D /* movieAssistantTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = movieAssistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		67F673C02EE7B1F1008F678D /* movieAssistantTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantTests.swift; sourceTree = "<group>"; };
-		67F673C62EE7B1F1008F678D /* movieAssistantUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = movieAssistantUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		67F673CA2EE7B1F1008F678D /* movieAssistantUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantUITests.swift; sourceTree = "<group>"; };
-		67F673CC2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = movieAssistantUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		67F673B72EE7B1F1008F678D /* ClipAssistant.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ClipAssistant.entitlements; sourceTree = "<group>"; };
+		67F673BC2EE7B1F1008F678D /* ClipAssistantTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClipAssistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		67F673C02EE7B1F1008F678D /* ClipAssistantTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipAssistantTests.swift; sourceTree = "<group>"; };
+		67F673C62EE7B1F1008F678D /* ClipAssistantUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClipAssistantUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		67F673CA2EE7B1F1008F678D /* ClipAssistantUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipAssistantUITests.swift; sourceTree = "<group>"; };
+		67F673CC2EE7B1F1008F678D /* ClipAssistantUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipAssistantUITestsLaunchTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,9 +77,9 @@
 		67F673A22EE7B1EC008F678D = {
 			isa = PBXGroup;
 			children = (
-				67F673AD2EE7B1EC008F678D /* movieAssistant */,
-				67F673BF2EE7B1F1008F678D /* movieAssistantTests */,
-				67F673C92EE7B1F1008F678D /* movieAssistantUITests */,
+				67F673AD2EE7B1EC008F678D /* ClipAssistant */,
+				67F673BF2EE7B1F1008F678D /* ClipAssistantTests */,
+				67F673C92EE7B1F1008F678D /* ClipAssistantUITests */,
 				67F673AC2EE7B1EC008F678D /* Products */,
 			);
 			sourceTree = "<group>";
@@ -85,23 +87,24 @@
 		67F673AC2EE7B1EC008F678D /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				67F673AB2EE7B1EC008F678D /* movieAssistant.app */,
-				67F673BC2EE7B1F1008F678D /* movieAssistantTests.xctest */,
-				67F673C62EE7B1F1008F678D /* movieAssistantUITests.xctest */,
+				67F673AB2EE7B1EC008F678D /* ClipAssistant.app */,
+				67F673BC2EE7B1F1008F678D /* ClipAssistantTests.xctest */,
+				67F673C62EE7B1F1008F678D /* ClipAssistantUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		67F673AD2EE7B1EC008F678D /* movieAssistant */ = {
+		67F673AD2EE7B1EC008F678D /* ClipAssistant */ = {
 			isa = PBXGroup;
 			children = (
-				67F673AE2EE7B1EC008F678D /* movieAssistantApp.swift */,
+				67F673AE2EE7B1EC008F678D /* ClipAssistantApp.swift */,
+				67F673DA2EE7B200008F678D /* SceneDetector.swift */,
 				67F673B02EE7B1EC008F678D /* ContentView.swift */,
 				67F673B22EE7B1F1008F678D /* Assets.xcassets */,
-				67F673B72EE7B1F1008F678D /* movieAssistant.entitlements */,
+				67F673B72EE7B1F1008F678D /* ClipAssistant.entitlements */,
 				67F673B42EE7B1F1008F678D /* Preview Content */,
 			);
-			path = movieAssistant;
+			path = ClipAssistant;
 			sourceTree = "<group>";
 		};
 		67F673B42EE7B1F1008F678D /* Preview Content */ = {
@@ -112,29 +115,29 @@
 			path = "Preview Content";
 			sourceTree = "<group>";
 		};
-		67F673BF2EE7B1F1008F678D /* movieAssistantTests */ = {
+		67F673BF2EE7B1F1008F678D /* ClipAssistantTests */ = {
 			isa = PBXGroup;
 			children = (
-				67F673C02EE7B1F1008F678D /* movieAssistantTests.swift */,
+				67F673C02EE7B1F1008F678D /* ClipAssistantTests.swift */,
 			);
-			path = movieAssistantTests;
+			path = ClipAssistantTests;
 			sourceTree = "<group>";
 		};
-		67F673C92EE7B1F1008F678D /* movieAssistantUITests */ = {
+		67F673C92EE7B1F1008F678D /* ClipAssistantUITests */ = {
 			isa = PBXGroup;
 			children = (
-				67F673CA2EE7B1F1008F678D /* movieAssistantUITests.swift */,
-				67F673CC2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift */,
+				67F673CA2EE7B1F1008F678D /* ClipAssistantUITests.swift */,
+				67F673CC2EE7B1F1008F678D /* ClipAssistantUITestsLaunchTests.swift */,
 			);
-			path = movieAssistantUITests;
+			path = ClipAssistantUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		67F673AA2EE7B1EC008F678D /* movieAssistant */ = {
+		67F673AA2EE7B1EC008F678D /* ClipAssistant */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 67F673D02EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistant" */;
+			buildConfigurationList = 67F673D02EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "ClipAssistant" */;
 			buildPhases = (
 				67F673A72EE7B1EC008F678D /* Sources */,
 				67F673A82EE7B1EC008F678D /* Frameworks */,
@@ -144,14 +147,14 @@
 			);
 			dependencies = (
 			);
-			name = movieAssistant;
-			productName = movieAssistant;
-			productReference = 67F673AB2EE7B1EC008F678D /* movieAssistant.app */;
+			name = ClipAssistant;
+			productName = ClipAssistant;
+			productReference = 67F673AB2EE7B1EC008F678D /* ClipAssistant.app */;
 			productType = "com.apple.product-type.application";
 		};
-		67F673BB2EE7B1F1008F678D /* movieAssistantTests */ = {
+		67F673BB2EE7B1F1008F678D /* ClipAssistantTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 67F673D32EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantTests" */;
+			buildConfigurationList = 67F673D32EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "ClipAssistantTests" */;
 			buildPhases = (
 				67F673B82EE7B1F1008F678D /* Sources */,
 				67F673B92EE7B1F1008F678D /* Frameworks */,
@@ -162,14 +165,14 @@
 			dependencies = (
 				67F673BE2EE7B1F1008F678D /* PBXTargetDependency */,
 			);
-			name = movieAssistantTests;
-			productName = movieAssistantTests;
-			productReference = 67F673BC2EE7B1F1008F678D /* movieAssistantTests.xctest */;
+			name = ClipAssistantTests;
+			productName = ClipAssistantTests;
+			productReference = 67F673BC2EE7B1F1008F678D /* ClipAssistantTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
-		67F673C52EE7B1F1008F678D /* movieAssistantUITests */ = {
+		67F673C52EE7B1F1008F678D /* ClipAssistantUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 67F673D62EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantUITests" */;
+			buildConfigurationList = 67F673D62EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "ClipAssistantUITests" */;
 			buildPhases = (
 				67F673C22EE7B1F1008F678D /* Sources */,
 				67F673C32EE7B1F1008F678D /* Frameworks */,
@@ -180,9 +183,9 @@
 			dependencies = (
 				67F673C82EE7B1F1008F678D /* PBXTargetDependency */,
 			);
-			name = movieAssistantUITests;
-			productName = movieAssistantUITests;
-			productReference = 67F673C62EE7B1F1008F678D /* movieAssistantUITests.xctest */;
+			name = ClipAssistantUITests;
+			productName = ClipAssistantUITests;
+			productReference = 67F673C62EE7B1F1008F678D /* ClipAssistantUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
@@ -208,7 +211,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 67F673A62EE7B1EC008F678D /* Build configuration list for PBXProject "movieAssistant" */;
+			buildConfigurationList = 67F673A62EE7B1EC008F678D /* Build configuration list for PBXProject "ClipAssistant" */;
 			compatibilityVersion = "Xcode 13.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -221,9 +224,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				67F673AA2EE7B1EC008F678D /* movieAssistant */,
-				67F673BB2EE7B1F1008F678D /* movieAssistantTests */,
-				67F673C52EE7B1F1008F678D /* movieAssistantUITests */,
+				67F673AA2EE7B1EC008F678D /* ClipAssistant */,
+				67F673BB2EE7B1F1008F678D /* ClipAssistantTests */,
+				67F673C52EE7B1F1008F678D /* ClipAssistantUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -260,7 +263,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				67F673B12EE7B1EC008F678D /* ContentView.swift in Sources */,
-				67F673AF2EE7B1EC008F678D /* movieAssistantApp.swift in Sources */,
+				67F673AF2EE7B1EC008F678D /* ClipAssistantApp.swift in Sources */,
+				67F673DB2EE7B200008F678D /* SceneDetector.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -268,7 +272,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				67F673C12EE7B1F1008F678D /* movieAssistantTests.swift in Sources */,
+				67F673C12EE7B1F1008F678D /* ClipAssistantTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -276,8 +280,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				67F673CD2EE7B1F1008F678D /* movieAssistantUITestsLaunchTests.swift in Sources */,
-				67F673CB2EE7B1F1008F678D /* movieAssistantUITests.swift in Sources */,
+				67F673CD2EE7B1F1008F678D /* ClipAssistantUITestsLaunchTests.swift in Sources */,
+				67F673CB2EE7B1F1008F678D /* ClipAssistantUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -286,12 +290,12 @@
 /* Begin PBXTargetDependency section */
 		67F673BE2EE7B1F1008F678D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 67F673AA2EE7B1EC008F678D /* movieAssistant */;
+			target = 67F673AA2EE7B1EC008F678D /* ClipAssistant */;
 			targetProxy = 67F673BD2EE7B1F1008F678D /* PBXContainerItemProxy */;
 		};
 		67F673C82EE7B1F1008F678D /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = 67F673AA2EE7B1EC008F678D /* movieAssistant */;
+			target = 67F673AA2EE7B1EC008F678D /* ClipAssistant */;
 			targetProxy = 67F673C72EE7B1F1008F678D /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -415,11 +419,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = movieAssistant/movieAssistant.entitlements;
+				CODE_SIGN_ENTITLEMENTS = ClipAssistant/ClipAssistant.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"movieAssistant/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"ClipAssistant/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
@@ -428,8 +432,12 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistant;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.ClipAssistant;
+				INFOPLIST_KEY_CFBundleDisplayName = "剪辑助手";
+				INFOPLIST_KEY_CFBundleName = ClipAssistant;
+				PRODUCT_NAME = ClipAssistant;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Need microphone access for audio functions";
+				DEFINES_MODULE = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -440,11 +448,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = movieAssistant/movieAssistant.entitlements;
+				CODE_SIGN_ENTITLEMENTS = ClipAssistant/ClipAssistant.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"movieAssistant/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"ClipAssistant/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
@@ -453,8 +461,12 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistant;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.ClipAssistant;
+				INFOPLIST_KEY_CFBundleDisplayName = "剪辑助手";
+				INFOPLIST_KEY_CFBundleName = ClipAssistant;
+				PRODUCT_NAME = ClipAssistant;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Need microphone access for audio functions";
+				DEFINES_MODULE = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 			};
@@ -470,11 +482,11 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.3;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantTests;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.ClipAssistantTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/movieAssistant.app/Contents/MacOS/movieAssistant";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipAssistant.app/Contents/MacOS/ClipAssistant";
 			};
 			name = Debug;
 		};
@@ -488,11 +500,11 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 12.3;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantTests;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.ClipAssistantTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/movieAssistant.app/Contents/MacOS/movieAssistant";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ClipAssistant.app/Contents/MacOS/ClipAssistant";
 			};
 			name = Release;
 		};
@@ -504,11 +516,11 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.ClipAssistantUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = movieAssistant;
+				TEST_TARGET_NAME = ClipAssistant;
 			};
 			name = Debug;
 		};
@@ -520,18 +532,18 @@
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = wudi.movieAssistantUITests;
+				PRODUCT_BUNDLE_IDENTIFIER = wudi.ClipAssistantUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
-				TEST_TARGET_NAME = movieAssistant;
+				TEST_TARGET_NAME = ClipAssistant;
 			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		67F673A62EE7B1EC008F678D /* Build configuration list for PBXProject "movieAssistant" */ = {
+		67F673A62EE7B1EC008F678D /* Build configuration list for PBXProject "ClipAssistant" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				67F673CE2EE7B1F1008F678D /* Debug */,
@@ -540,7 +552,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		67F673D02EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistant" */ = {
+		67F673D02EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "ClipAssistant" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				67F673D12EE7B1F1008F678D /* Debug */,
@@ -549,7 +561,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		67F673D32EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantTests" */ = {
+		67F673D32EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "ClipAssistantTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				67F673D42EE7B1F1008F678D /* Debug */,
@@ -558,7 +570,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		67F673D62EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "movieAssistantUITests" */ = {
+		67F673D62EE7B1F1008F678D /* Build configuration list for PBXNativeTarget "ClipAssistantUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				67F673D72EE7B1F1008F678D /* Debug */,

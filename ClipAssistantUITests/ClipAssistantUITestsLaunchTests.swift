@@ -1,13 +1,13 @@
 //
-//  movieAssistantUITestsLaunchTests.swift
-//  movieAssistantUITests
+//  ClipAssistantUITestsLaunchTests.swift
+//  ClipAssistantUITests
 //
 //  Created by DevilDI on 2025/12/9.
 //
 
 import XCTest
 
-class movieAssistantUITestsLaunchTests: XCTestCase {
+class ClipAssistantUITestsLaunchTests: XCTestCase {
 
     override class var runsForEachTargetApplicationUIConfiguration: Bool {
         true
