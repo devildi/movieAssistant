@@ -10,6 +10,9 @@
 		67F673AF2EE7B1EC008F678D /* ClipAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673AE2EE7B1EC008F678D /* ClipAssistantApp.swift */; };
 		67F673DB2EE7B200008F678D /* SceneDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673DA2EE7B200008F678D /* SceneDetector.swift */; };
 		67F673B12EE7B1EC008F678D /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673B02EE7B1EC008F678D /* ContentView.swift */; };
+		27F31711A0DD47AA881E194E /* ResolveClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 377D2C1564EB4F7FBF3863D1 /* ResolveClip.swift */; };
+		2CEF9E7F4C5E4C2393F2F6D4 /* ShotLabelingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 513036359B6547D3B9A5E058 /* ShotLabelingView.swift */; };
+		02BEE04415354E85BF0BD08A /* ShotClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09BE19B9331F4338AE9246DA /* ShotClassifier.swift */; };
 		67F673B32EE7B1F1008F678D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67F673B22EE7B1F1008F678D /* Assets.xcassets */; };
 		67F673B62EE7B1F1008F678D /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 67F673B52EE7B1F1008F678D /* Preview Assets.xcassets */; };
 		67F673C12EE7B1F1008F678D /* ClipAssistantTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F673C02EE7B1F1008F678D /* ClipAssistantTests.swift */; };
@@ -47,6 +50,9 @@
 		67F673C62EE7B1F1008F678D /* ClipAssistantUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClipAssistantUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		67F673CA2EE7B1F1008F678D /* ClipAssistantUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipAssistantUITests.swift; sourceTree = "<group>"; };
 		67F673CC2EE7B1F1008F678D /* ClipAssistantUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClipAssistantUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		377D2C1564EB4F7FBF3863D1 /* ResolveClip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResolveClip.swift; sourceTree = "<group>"; };
+		513036359B6547D3B9A5E058 /* ShotLabelingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotLabelingView.swift; sourceTree = "<group>"; };
+		09BE19B9331F4338AE9246DA /* ShotClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotClassifier.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -100,6 +106,9 @@
 				67F673AE2EE7B1EC008F678D /* ClipAssistantApp.swift */,
 				67F673DA2EE7B200008F678D /* SceneDetector.swift */,
 				67F673B02EE7B1EC008F678D /* ContentView.swift */,
+				377D2C1564EB4F7FBF3863D1 /* ResolveClip.swift */,
+				513036359B6547D3B9A5E058 /* ShotLabelingView.swift */,
+				09BE19B9331F4338AE9246DA /* ShotClassifier.swift */,
 				67F673B22EE7B1F1008F678D /* Assets.xcassets */,
 				67F673B72EE7B1F1008F678D /* ClipAssistant.entitlements */,
 				67F673B42EE7B1F1008F678D /* Preview Content */,
@@ -265,6 +274,9 @@
 				67F673B12EE7B1EC008F678D /* ContentView.swift in Sources */,
 				67F673AF2EE7B1EC008F678D /* ClipAssistantApp.swift in Sources */,
 				67F673DB2EE7B200008F678D /* SceneDetector.swift in Sources */,
+				27F31711A0DD47AA881E194E /* ResolveClip.swift in Sources */,
+				2CEF9E7F4C5E4C2393F2F6D4 /* ShotLabelingView.swift in Sources */,
+				02BEE04415354E85BF0BD08A /* ShotClassifier.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

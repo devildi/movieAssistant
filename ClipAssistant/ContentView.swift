@@ -35,6 +35,8 @@ struct ContentView: View {
     
     @State private var resolveClips: [ResolveClip] = []
     @State private var showResolveLabeling = false
+    @State private var isResolving = false
+    @State private var resolveProgress: Double = 0
     @State private var currentFPS: Double = 0.0
     @State private var currentPlaybackTime: Double = 0.0
     
@@ -333,9 +335,10 @@ struct ContentView: View {
                                             
                                             await MainActor.run {
                                                 self.resolveClips = newClips
-                                                self.scenes = [] // Clear scenes to show Main Player
+                                                self.scenes = []
                                                 self.isLabeling = false
                                             }
+                                            ShotClassifier.shared.addSamples(from: newClips)
                                         } 
                                     }) {
                                         Text("完成")
@@ -499,89 +502,108 @@ struct ContentView: View {
                                 }
                                 
                                 Button(action: {
-                                    Task {
-                                        print("Identifying Shot Types via Resolve API...")
-                                        let scriptPath = "/Users/DevilDI/Desktop/projects/movieAssistant/ClipAssistant/Scripts/get_timeline_clips.py"
-                                        let tempDir = URL(fileURLWithPath: "/Users/DevilDI/Desktop/resolve")
-                                        
-                                        // Create temp directory
-                                        try? FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
-                                        
-                                        let process = Process()
-                                        process.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
-                                        process.arguments = [scriptPath, "--output-dir", tempDir.path]
-                                        
-                                        let outPipe = Pipe()
-                                        let errPipe = Pipe()
-                                        process.standardOutput = outPipe
-                                        process.standardError = errPipe
-                                        
-                                        do {
-                                            try process.run()
-                                            process.waitUntilExit()
-                                            
-                                            // Handle stderr (print for debugging but don't parse)
-                                            let errData = errPipe.fileHandleForReading.readDataToEndOfFile()
-                                            if let errOutput = String(data: errData, encoding: .utf8), !errOutput.isEmpty {
-                                                print("Script Error Output:\n\(errOutput)")
-                                            }
-                                            
-                                            let data = outPipe.fileHandleForReading.readDataToEndOfFile()
-                                            if let output = String(data: data, encoding: .utf8) {
-                                                print("Raw Script Output: \(output)")
-                                                
-                                                // Robust JSON Extraction: Find first [ or { and last ] or }
-                                                if let jsonStart = output.firstIndex(where: { $0 == "[" || $0 == "{" }),
-                                                   let jsonEnd = output.lastIndex(where: { $0 == "]" || $0 == "}" }) {
-                                                    let jsonString = String(output[jsonStart...jsonEnd])
-                                                    if let jsonData = jsonString.data(using: .utf8) {
-                                                        do {
-                                                            // 1. Try to decode as Error Dictionary first
-                                                            if let errorDict = try? JSONDecoder().decode([String: String].self, from: jsonData),
-                                                               let errorMessage = errorDict["error"] {
-                                                                await MainActor.run {
-                                                                    self.showAlert(message: errorMessage)
-                                                                }
-                                                                return
-                                                            }
-                                                            
-                                                            // 2. Try to decode as Clips Array
-                                                            let clips = try JSONDecoder().decode([ResolveClip].self, from: jsonData)
-                                                            await MainActor.run {
-                                                                self.resolveClips = clips
-                                                                self.showResolveLabeling = true
-                                                            }
-                                                            print("Loaded \(clips.count) clips from Resolve")
-                                                        } catch {
-                                                            print("Failed to decode JSON: \(error)")
-                                                            await MainActor.run {
-                                                                self.showAlert(message: "Failed to decode script output.")
-                                                            }
-                                                        }
+                                    guard !isResolving else { return }
+                                    isResolving = true
+                                    resolveProgress = 0
+                                    let scriptPath = "/Users/DevilDI/Desktop/projects/movieAssistant/ClipAssistant/Scripts/get_timeline_clips.py"
+                                    let tempDir = URL(fileURLWithPath: "/Users/DevilDI/Desktop/resolve")
+                                    try? FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+
+                                    let process = Process()
+                                    process.executableURL = URL(fileURLWithPath: "/usr/bin/python3")
+                                    process.arguments = [scriptPath, "--output-dir", tempDir.path]
+
+                                    let outPipe = Pipe()
+                                    let errPipe = Pipe()
+                                    process.standardOutput = outPipe
+                                    process.standardError = errPipe
+
+                                    var stdOutData = Data()
+
+                                    outPipe.fileHandleForReading.readabilityHandler = { handle in
+                                        let chunk = handle.availableData
+                                        guard !chunk.isEmpty else { return }
+                                        stdOutData.append(chunk)
+                                    }
+
+                                    errPipe.fileHandleForReading.readabilityHandler = { handle in
+                                        let chunk = handle.availableData
+                                        guard !chunk.isEmpty, let str = String(data: chunk, encoding: .utf8) else { return }
+                                        for line in str.components(separatedBy: "\n") {
+                                            if line.hasPrefix("PROGRESS:") {
+                                                let parts = line.dropFirst(9).components(separatedBy: "/")
+                                                if parts.count == 2, let cur = Double(parts[0]), let tot = Double(parts[1]), tot > 0 {
+                                                    DispatchQueue.main.async {
+                                                        self.resolveProgress = cur / tot
                                                     }
-                                                } else {
-                                                    print("No JSON found in output.")
-                                                    // Only show alert if we really expect JSON but got nothing (and process didn't fail earlier)
-                                                    // But here we might want to check for "fusionscript.so" loading error text in output if not JSON.
                                                 }
-                                            }
-                                        } catch {
-                                            print("Failed to run script: \(error)")
-                                            await MainActor.run {
-                                                self.showAlert(message: "Failed to execution script: \(error.localizedDescription)")
                                             }
                                         }
                                     }
+
+                                    DispatchQueue.global().async {
+                                        do {
+                                            try process.run()
+                                            process.waitUntilExit()
+                                        } catch {
+                                            DispatchQueue.main.async {
+                                                self.showAlert(message: "Failed to run script: \(error.localizedDescription)")
+                                                self.isResolving = false
+                                            }
+                                            return
+                                        }
+
+                                        outPipe.fileHandleForReading.readabilityHandler = nil
+                                        errPipe.fileHandleForReading.readabilityHandler = nil
+
+                                        if let output = String(data: stdOutData, encoding: .utf8) {
+                                            if let jsonStart = output.firstIndex(where: { $0 == "[" || $0 == "{" }),
+                                               let jsonEnd = output.lastIndex(where: { $0 == "]" || $0 == "}" }) {
+                                                let jsonString = String(output[jsonStart...jsonEnd])
+                                                if let jsonData = jsonString.data(using: .utf8) {
+                                                    if let errorDict = try? JSONDecoder().decode([String: String].self, from: jsonData),
+                                                       let errorMessage = errorDict["error"] {
+                                                        DispatchQueue.main.async {
+                                                            self.showAlert(message: errorMessage)
+                                                            self.isResolving = false
+                                                        }
+                                                        return
+                                                    }
+                                                    if let clips = try? JSONDecoder().decode([ResolveClip].self, from: jsonData) {
+                                                        DispatchQueue.main.async {
+                                                            self.resolveClips = clips
+                                                            self.showResolveLabeling = true
+                                                            self.isResolving = false
+                                                            self.resolveProgress = 0
+                                                        }
+                                                        return
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        DispatchQueue.main.async {
+                                            self.isResolving = false
+                                            self.resolveProgress = 0
+                                        }
+                                    }
                                 }) {
-                                    Text("识别景别")
+                                    Text(isResolving ? "  \(Int(resolveProgress * 100))%" : "从 Resolve 导入")
                                         .font(.headline)
                                         .foregroundColor(.white)
                                         .padding(.horizontal, 20)
                                         .padding(.vertical, 10)
-                                        .background(Color.red)
+                                        .background(isResolving ? Color.red.opacity(0.6) : Color.red)
                                         .cornerRadius(8)
+                                        .overlay(alignment: .leading) {
+                                            if isResolving {
+                                                ProgressView()
+                                                    .scaleEffect(0.5)
+                                                    .padding(.leading, 20)
+                                            }
+                                        }
                                 }
                                 .buttonStyle(.plain)
+                                .disabled(isResolving)
                             
                                 Button(action: {
                                     guard let url = videoURL else { return }
@@ -609,6 +631,14 @@ struct ContentView: View {
                                                 self.scenes = detectedScenes
                                                 self.isProcessing = false
                                                 self.progress = 1.0
+
+                                                if ShotClassifier.shared.isReady {
+                                                    for i in 0..<detectedScenes.count {
+                                                        if let predicted = ShotClassifier.shared.predict(image: detectedScenes[i].imageAt) {
+                                                            self.scenes[i].shotType = predicted
+                                                        }
+                                                    }
+                                                }
                                             }
                                         } catch {
                                             await MainActor.run {
@@ -634,6 +664,7 @@ struct ContentView: View {
                     }
                     .padding()
                     .frame(maxWidth: .infinity)
+                    .fixedSize(horizontal: false, vertical: true)
                     .background(GeometryReader { geo in
                         Color.clear.preference(key: ViewHeightKey.self, value: geo.size.height)
                     })
@@ -737,6 +768,8 @@ struct ContentView: View {
             self.isLabeling = false
             self.isProcessing = false
             self.progress = 0.0
+            self.isResolving = false
+            self.resolveProgress = 0
             self.currentReviewIndex = 0
         }
         
@@ -963,154 +996,8 @@ struct ContentView_Previews: PreviewProvider {
     }
 }
 
-// MARK: - Data Models
+// MARK: - Subviews (ShotLabelingView is defined in ShotLabelingView.swift)
 
-struct ResolveClip: Identifiable, Codable, Equatable {
-    var id: String { name + String(startFrame) } // Composite ID
-    let name: String
-    let duration: Int
-    let startFrame: Int
-    let imagePath: String
-    var shotType: String? // "Wide", "Medium", etc.
-    
-    enum CodingKeys: String, CodingKey {
-        case name, duration, startFrame, imagePath, shotType
-    }
-}
-
-// MARK: - Subviews
-
-struct ShotLabelingView: View {
-    @Binding var clips: [ResolveClip]
-    @Binding var isPresented: Bool
-    @State private var currentIndex = 0
-    
-    var currentClip: ResolveClip {
-        clips[currentIndex]
-    }
-    
-    var body: some View {
-        VStack(spacing: 20) {
-            Text("Resolve Shot Labeling (\(currentIndex + 1)/\(clips.count))")
-                .font(.headline)
-            
-            // Image Display
-            if let nsImage = NSImage(contentsOfFile: currentClip.imagePath) {
-                Image(nsImage: nsImage)
-                    .resizable()
-                    .aspectRatio(contentMode: .fit)
-                    .frame(maxWidth: .infinity) // Ensure it takes full width
-                    // Border removed to be cleaner edge-to-edge? Or keep it?
-                    // User said "container fills app width".
-                    .background(Color.black)
-                    .padding(.horizontal)
-            } else {
-                ZStack {
-                    Rectangle()
-                        .fill(Color.gray.opacity(0.1))
-                        .aspectRatio(16/9, contentMode: .fit)
-                    Text("Image not found: \(currentClip.imagePath)")
-                        .font(.caption)
-                        .foregroundColor(.red)
-                }
-            }
-            
-            VStack(spacing: 20) { // Container for controls with padding
-                Text("Clip: \(currentClip.name)")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                
-                // Label Buttons
-                HStack(spacing: 15) {
-                    ForEach(["远景", "全景", "中景", "近景", "特写"], id: \.self) { label in
-                        Button(action: {
-                            clips[currentIndex].shotType = label
-                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                                if currentIndex < clips.count - 1 {
-                                    currentIndex += 1
-                                }
-                            }
-                        }) {
-                            Text(label)
-                                .font(.body)
-                                .padding(.horizontal, 15)
-                                .padding(.vertical, 8)
-                                .background(currentClip.shotType == label ? Color.green : Color.gray.opacity(0.2))
-                                .foregroundColor(currentClip.shotType == label ? .white : .primary)
-                                .cornerRadius(8)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                
-                // Navigation
-                HStack(spacing: 30) {
-                    Button(action: {
-                        if currentIndex > 0 {
-                            currentIndex -= 1
-                        }
-                    }) {
-                        Text("上一个")
-                            .font(.body)
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 15)
-                            .padding(.vertical, 8)
-                            .background(Color.gray)
-                            .cornerRadius(8)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(currentIndex == 0)
-                    
-                    Button(action: {
-                        // Encode clips to JSON with tags and print
-                         let encoder = JSONEncoder()
-                         encoder.outputFormatting = .prettyPrinted
-                         if let data = try? encoder.encode(clips),
-                            let jsonString = String(data: data, encoding: .utf8) {
-                             print("Labeled Clips JSON:\n\(jsonString)")
-                         } else {
-                             print("Failed to encode labeled clips.")
-                         }
-                        isPresented = false
-                    }) {
-                        Text("完成")
-                            .font(.body)
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 15)
-                            .padding(.vertical, 8)
-                            .background(clips.allSatisfy { $0.shotType != nil } ? Color.blue : Color.gray)
-                            .cornerRadius(8)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(!clips.allSatisfy { $0.shotType != nil })
-
-                    Button(action: {
-                        if currentIndex < clips.count - 1 {
-                            currentIndex += 1
-                        }
-                    }) {
-                        Text("下一个")
-                            .font(.body)
-                            .foregroundColor(.white)
-                            .padding(.horizontal, 15)
-                            .padding(.vertical, 8)
-                            .background(currentClip.shotType != nil ? Color.gray : Color.gray.opacity(0.5))
-                            .cornerRadius(8)
-                    }
-                    .buttonStyle(.plain)
-                    .disabled(currentIndex >= clips.count - 1 || currentClip.shotType == nil)
-                }
-            }
-            .padding(.horizontal)
-            .padding(.bottom)
-        }
-        .background(Color.black.opacity(0.05))
-        // .cornerRadius(10) // Remove corner radius for full width feel? Or keep it but allow image flush?
-        // If we want full width of APP, we should probably remove corner radius or apply it carefully.
-        // Let's keep corner radius but ensure VStack has no padding so image hits edges (if clipped)
-        // But if we want "App Width", that usually implies Window Width.
-    }
-}
 
 struct ShotDistributionChartView: View {
     let clips: [ResolveClip]

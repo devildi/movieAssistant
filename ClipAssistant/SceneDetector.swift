@@ -68,7 +68,7 @@ class SceneDetector {
         var lastGlobalPixelBuffer: CVPixelBuffer? // N-1 tracker across buffers
         
         // Handling the "N+1" requirement if a scene is found at the very end of a buffer
-        var pendingSceneBuilder: (before: NSImage, at: NSImage)? = nil
+        var pendingSceneBuilder: (before: NSImage, at: NSImage, cutFrameIndex: Int)? = nil
         
         while let sampleBuffer = readerOutput.copyNextSampleBuffer() {
             autoreleasepool {
@@ -85,19 +85,19 @@ class SceneDetector {
                 // 0. Handle Pending Scene (Waiting for N+1)
                 if let builder = pendingSceneBuilder {
                     if let imgAfter = pixelBufferToNSImage(pixelBuffer, context: context) {
-                        let timestamp = Double(frameCount) / Double(nominalFrameRate)
+                        let cutTimestamp = Double(builder.cutFrameIndex) / Double(nominalFrameRate)
                         
                         // Check minimum duration
-                        if timestamp - lastSceneTimestamp >= minInterSceneDuration {
+                        if cutTimestamp - lastSceneTimestamp >= minInterSceneDuration {
                             let newScene = DetectedScene(
                                 imageBefore: builder.before,
                                 imageAt: builder.at,
                                 imageAfter: imgAfter,
-                                timestamp: timestamp,
+                                timestamp: cutTimestamp,
                                 shotType: nil
                             )
                             detectedScenes.append(newScene)
-                            lastSceneTimestamp = timestamp
+                            lastSceneTimestamp = cutTimestamp
                         }
                     }
                     pendingSceneBuilder = nil
@@ -120,28 +120,7 @@ class SceneDetector {
                             // N is current.
                             // N+1 is pending.
                             if let imgAt = pixelBufferToNSImage(pixelBuffer, context: context) {
-                                // For the very first frame, we usually always want it.
-                                // timestamp is effectively 0.0 or near it.
-                                let timestamp = Double(frameCount) / Double(nominalFrameRate)
-                                if timestamp - lastSceneTimestamp >= minInterSceneDuration {
-                                    pendingSceneBuilder = (before: imgAt, at: imgAt)
-                                     // NOTE: We don't update lastSceneTimestamp here yet because we haven't appended it.
-                                     // actually we should, or wait until pending is resolved?
-                                     // Pending logic updates it. But wait, pending logic uses current frame count which is N+1.
-                                     // The scene cut is at N.
-                                     // Let's store the timestamp in the builder or just trust the flow?
-                                     // If we defer update, the timestamp check in pending block handles it.
-                                     // BUT: The timestamp check in pending block uses the *next* frame's time?
-                                     // No, looking at pending block: `timestamp = Double(frameCount)`.
-                                     // That is the timestamp of N+1.
-                                     // The scene starts at N.
-                                     // We should probably track the timestamp of the CUT, not the timestamp where we resolve it.
-                                     
-                                     // SIMPLIFICATION: just let the pending block handle it.
-                                     // But for first frame, we almost always want it.
-                                     // lastSceneTimestamp is -100, so 0 - (-100) > 1.5. Good.
-                                     pendingSceneBuilder = (before: imgAt, at: imgAt)
-                                }
+                                pendingSceneBuilder = (before: imgAt, at: imgAt, cutFrameIndex: frameCount)
                             }
                         }
                     } catch {
@@ -188,48 +167,43 @@ class SceneDetector {
                                                 
                                                 if innerDist > threshold {
                                                     // Found the exact cut point at `bufferFrame`
-                                                    // We need N-1, N, N+1
+                                                    let actualFrameNumber = frameCount - frameBuffer.count + 1 + bufferIndex
+                                                    let cutTimestamp = Double(actualFrameNumber) / Double(nominalFrameRate)
                                                     
-                                                    // N (At)
-                                                    guard let imgAt = pixelBufferToNSImage(bufferFrame, context: context) else {
-                                                        previousFeaturePrint = innerFP
-                                                        continue
-                                                    }
-                                                    
-                                                    // N-1 (Before)
-                                                    var imgBefore: NSImage?
-                                                    if bufferIndex > 0 {
-                                                        imgBefore = pixelBufferToNSImage(frameBuffer[bufferIndex - 1], context: context)
-                                                    } else if let lastGlobal = lastGlobalPixelBuffer {
-                                                        imgBefore = pixelBufferToNSImage(lastGlobal, context: context)
-                                                    } else {
-                                                        imgBefore = imgAt // Fallback
-                                                    }
-                                                    
-                                                    // N+1 (After)
-                                                    if bufferIndex < frameBuffer.count - 1 {
-                                                        if let imgAfter = pixelBufferToNSImage(frameBuffer[bufferIndex + 1], context: context), let finalBefore = imgBefore {
-                                                            let cutTimestamp = Double(frameCount) / Double(nominalFrameRate) // Approx
+                                                    if cutTimestamp - lastSceneTimestamp >= minInterSceneDuration {
+                                                        // N (At)
+                                                        if let imgAt = pixelBufferToNSImage(bufferFrame, context: context) {
+                                                            // N-1 (Before)
+                                                            var imgBefore: NSImage?
+                                                            if bufferIndex > 0 {
+                                                                imgBefore = pixelBufferToNSImage(frameBuffer[bufferIndex - 1], context: context)
+                                                            } else if let lastGlobal = lastGlobalPixelBuffer {
+                                                                imgBefore = pixelBufferToNSImage(lastGlobal, context: context)
+                                                            } else {
+                                                                imgBefore = imgAt
+                                                            }
                                                             
-                                                            if cutTimestamp - lastSceneTimestamp >= minInterSceneDuration {
-                                                                let scene = DetectedScene(
-                                                                    imageBefore: finalBefore,
-                                                                    imageAt: imgAt,
-                                                                    imageAfter: imgAfter,
-                                                                    timestamp: cutTimestamp,
-                                                                    shotType: nil
-                                                                )
-                                                                detectedScenes.append(scene)
-                                                                lastSceneTimestamp = cutTimestamp
+                                                            // N+1 (After)
+                                                            if bufferIndex < frameBuffer.count - 1 {
+                                                                if let imgAfter = pixelBufferToNSImage(frameBuffer[bufferIndex + 1], context: context), let finalBefore = imgBefore {
+                                                                    let scene = DetectedScene(
+                                                                        imageBefore: finalBefore,
+                                                                        imageAt: imgAt,
+                                                                        imageAfter: imgAfter,
+                                                                        timestamp: cutTimestamp,
+                                                                        shotType: nil
+                                                                    )
+                                                                    detectedScenes.append(scene)
+                                                                    lastSceneTimestamp = cutTimestamp
+                                                                }
+                                                            } else {
+                                                                // N+1 is in the NEXT batch. Pending.
+                                                                if let finalBefore = imgBefore {
+                                                                    pendingSceneBuilder = (before: finalBefore, at: imgAt, cutFrameIndex: actualFrameNumber)
+                                                                }
                                                             }
                                                         }
-                                                    } else {
-                                                        // N+1 is in the NEXT batch. Pending.
-                                                        if let finalBefore = imgBefore {
-                                                            pendingSceneBuilder = (before: finalBefore, at: imgAt)
-                                                        }
                                                     }
-                                                    
                                                     previousFeaturePrint = innerFP
                                                 }
                                             } else {
@@ -268,8 +242,7 @@ class SceneDetector {
                         if let prev = previousFeaturePrint {
                             try lastFP.computeDistance(&distance, to: prev)
                         }
-                        
-                        if distance > threshold {
+                                         if distance > threshold {
                              var bufferIndex = 0
                              for bufferFrame in frameBuffer {
                                 let innerHandler = VNImageRequestHandler(cvPixelBuffer: bufferFrame, options: [:])
@@ -283,47 +256,40 @@ class SceneDetector {
                                         try innerFP.computeDistance(&innerDist, to: prev)
                                         
                                         if innerDist > threshold {
-                                            // COPY PASTE LOGIC (Simplified for end of stream)
-                                            guard let imgAt = pixelBufferToNSImage(bufferFrame, context: context) else {
-                                                 previousFeaturePrint = innerFP
-                                                 continue
+                                            let actualFrameNumber = frameCount - frameBuffer.count + 1 + bufferIndex
+                                            let cutTimestamp = Double(actualFrameNumber) / Double(nominalFrameRate)
+                                            
+                                            if cutTimestamp - lastSceneTimestamp >= minInterSceneDuration {
+                                                if let imgAt = pixelBufferToNSImage(bufferFrame, context: context) {
+                                                    var imgBefore: NSImage?
+                                                    if bufferIndex > 0 {
+                                                        imgBefore = pixelBufferToNSImage(frameBuffer[bufferIndex - 1], context: context)
+                                                    } else if let lastGlobal = lastGlobalPixelBuffer {
+                                                        imgBefore = pixelBufferToNSImage(lastGlobal, context: context)
+                                                    } else {
+                                                        imgBefore = imgAt
+                                                    }
+                                                    
+                                                    var imgAfter: NSImage?
+                                                    if bufferIndex < frameBuffer.count - 1 {
+                                                        imgAfter = pixelBufferToNSImage(frameBuffer[bufferIndex + 1], context: context)
+                                                    } else {
+                                                        imgAfter = imgAt
+                                                    }
+                                                    
+                                                    if let finalBefore = imgBefore, let finalAfter = imgAfter {
+                                                        let scene = DetectedScene(
+                                                            imageBefore: finalBefore,
+                                                            imageAt: imgAt,
+                                                            imageAfter: finalAfter,
+                                                            timestamp: cutTimestamp,
+                                                            shotType: nil
+                                                        )
+                                                        detectedScenes.append(scene)
+                                                        lastSceneTimestamp = cutTimestamp
+                                                    }
+                                                }
                                             }
-                                            
-                                             var imgBefore: NSImage?
-                                             if bufferIndex > 0 {
-                                                 imgBefore = pixelBufferToNSImage(frameBuffer[bufferIndex - 1], context: context)
-                                             } else if let lastGlobal = lastGlobalPixelBuffer {
-                                                 imgBefore = pixelBufferToNSImage(lastGlobal, context: context)
-                                             } else {
-                                                 imgBefore = imgAt
-                                             }
-                                             
-                                             // N+1 might not exist if it's the very last frame? 
-                                             // If bufferIndex < count - 1, we have it.
-                                             // If no next frame, use N.
-                                             var imgAfter: NSImage?
-                                             if bufferIndex < frameBuffer.count - 1 {
-                                                 imgAfter = pixelBufferToNSImage(frameBuffer[bufferIndex + 1], context: context)
-                                             } else {
-                                                 imgAfter = imgAt
-                                             }
-                                             
-                                             if let finalBefore = imgBefore, let finalAfter = imgAfter {
-                                                  let cutTimestamp = Double(frameCount) / Double(nominalFrameRate)
-                                                  
-                                                  if cutTimestamp - lastSceneTimestamp >= minInterSceneDuration {
-                                                      let scene = DetectedScene(
-                                                          imageBefore: finalBefore,
-                                                          imageAt: imgAt,
-                                                          imageAfter: finalAfter,
-                                                          timestamp: cutTimestamp,
-                                                          shotType: nil
-                                                      )
-                                                      detectedScenes.append(scene)
-                                                      lastSceneTimestamp = cutTimestamp
-                                                  }
-                                             }
-                                            
                                             previousFeaturePrint = innerFP
                                         }
                                     } else {
@@ -331,7 +297,7 @@ class SceneDetector {
                                     }
                                 }
                                 bufferIndex += 1
-                            }
+                             }
                         } else {
                             previousFeaturePrint = lastFP
                         }
@@ -349,8 +315,21 @@ class SceneDetector {
     
     private func pixelBufferToNSImage(_ pixelBuffer: CVPixelBuffer, context: CIContext) -> NSImage? {
         let ciImage = CIImage(cvPixelBuffer: pixelBuffer)
-        // Render to CGImage immediately to release the pixel buffer reference
-        guard let cgImage = context.createCGImage(ciImage, from: ciImage.extent) else { return nil }
-        return NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+        let extent = ciImage.extent
+        guard extent.width > 0 && extent.height > 0 else { return nil }
+        
+        // Target height to reduce memory consumption (OOM prevention)
+        // 300.0 is perfect for Retina display sharpness while being extremely memory efficient
+        let targetHeight: CGFloat = 300.0
+        let scale = targetHeight / extent.height
+        
+        if scale < 1.0 {
+            let scaledImage = ciImage.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+            guard let cgImage = context.createCGImage(scaledImage, from: scaledImage.extent) else { return nil }
+            return NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+        } else {
+            guard let cgImage = context.createCGImage(ciImage, from: extent) else { return nil }
+            return NSImage(cgImage: cgImage, size: NSSize(width: cgImage.width, height: cgImage.height))
+        }
     }
 }
